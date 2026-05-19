@@ -2035,6 +2035,12 @@
 
       start();
     })();
+
+    document.querySelectorAll('.img-placeholder img').forEach(img => {
+      const hide = () => { img.style.display = 'none'; };
+      if (img.complete && img.naturalWidth === 0) hide();
+      img.addEventListener('error', hide);
+    });
   </script>
 </body>
 </html>
